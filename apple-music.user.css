@@ -36,29 +36,47 @@
     --am-surface-selected: rgba(255, 255, 255, 0.12);
     --am-divider: rgba(255, 255, 255, 0.1);
 
-    /* --- Liquid Glass compatible con Firefox (Modo oscuro) --- */
-    --am-glass-blur: 20px;
-    --am-glass-saturate: 210%;
-    --am-glass-bg: rgba(34, 34, 38, 0.56);
+    /* --- Liquid Glass compatible con Firefox (Modo oscuro, sin filtros SVG) --- */
+    --am-glass-blur: 32px;
+    --am-glass-saturate: 180%;
+    --am-glass-brightness: 1.15;
+    --am-glass-contrast: 1.05;
+    --am-glass-bg: rgba(255, 255, 255, 0.11);
     --am-glass-bg-top: rgba(255, 255, 255, 0.16);
-    --am-glass-bg-mid: rgba(34, 34, 38, 0.54);
-    --am-glass-bg-bottom: rgba(22, 22, 26, 0.64);
-    --am-glass-border-inner: rgba(255, 255, 255, 0.24);
-    --am-glass-highlight-top: rgba(255, 255, 255, 0.36);
-    --am-glass-shade-bottom: rgba(0, 0, 0, 0.26);
-    --am-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 2px 10px rgba(0, 0, 0, 0.22);
+    --am-glass-bg-mid: rgba(255, 255, 255, 0.09);
+    --am-glass-bg-bottom: rgba(255, 255, 255, 0.06);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.22);
+    --am-glass-inner-glow: rgba(255, 255, 255, 0.16);
+    --am-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.34), 0 2px 10px rgba(0, 0, 0, 0.2);
 
     /* --- Liquid Glass secundario (botones flotantes, popovers, volumen) --- */
-    --am-glass-platter-blur: 18px;
-    --am-glass-platter-saturate: 190%;
-    --am-glass-platter-bg: rgba(36, 36, 40, 0.58);
+    --am-glass-platter-blur: 24px;
+    --am-glass-platter-saturate: 180%;
+    --am-glass-platter-bg: rgba(255, 255, 255, 0.12);
+
+    /* --- Liquid Glass de barra lateral flotante (Modo oscuro) --- */
+    --am-sidebar-margin: 12px;
+    --am-sidebar-radius: 20px;
+    --am-sidebar-glass-blur: 28px;
+    --am-sidebar-glass-saturate: 180%;
+    --am-sidebar-glass-brightness: 1.08;
+    --am-sidebar-glass-top: rgba(255, 255, 255, 0.1);
+    --am-sidebar-glass-bg: rgba(34, 34, 40, 0.48);
+    --am-sidebar-glass-bottom: rgba(24, 24, 30, 0.56);
+    --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.09);
+    --am-sidebar-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), 0 2px 10px rgba(0, 0, 0, 0.22);
 
     /* --- Medidas y radios --- */
     --am-player-height: 56px;
     --am-player-max-width: 680px;
     --am-player-radius: 999px;
     --am-player-padding-x: 18px;
+    --am-sidebar-logo-height: 56px;
+    --am-sidebar-logo-top: 10px;
     --am-sidebar-item-radius: 10px;
+    --am-sidebar-search-band: 56px;
+    --am-sidebar-search-bottom: 50px;
+    --am-platter-top-offset: 14px;
     --am-card-radius: 10px;
     --am-row-radius: 8px;
 
@@ -71,7 +89,7 @@
     --am-transition-fast: 150ms ease;
 
     /* --- Sincronización con tokens nativos de Apple Music --- */
-    --glassMaterialBackdropFilter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate));
+    --glassMaterialBackdropFilter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) brightness(var(--am-glass-brightness)) contrast(var(--am-glass-contrast));
     --glassMaterialBackground: var(--am-glass-bg);
     --glassMaterialBackground-onDark: var(--am-glass-bg);
     --glassMaterialShadowColor: rgba(0, 0, 0, 0.36);
@@ -90,16 +108,21 @@
       --am-surface-selected: rgba(0, 0, 0, 0.08);
       --am-divider: rgba(0, 0, 0, 0.09);
 
-      --am-glass-bg: rgba(246, 246, 250, 0.62);
+      --am-glass-brightness: 1.04;
+      --am-glass-bg: rgba(246, 246, 250, 0.52);
       --am-glass-bg-top: rgba(255, 255, 255, 0.72);
-      --am-glass-bg-mid: rgba(244, 244, 248, 0.56);
-      --am-glass-bg-bottom: rgba(232, 232, 238, 0.66);
-      --am-glass-border-inner: rgba(255, 255, 255, 0.78);
-      --am-glass-highlight-top: rgba(255, 255, 255, 0.92);
-      --am-glass-shade-bottom: rgba(0, 0, 0, 0.08);
+      --am-glass-bg-mid: rgba(244, 244, 248, 0.46);
+      --am-glass-bg-bottom: rgba(232, 232, 238, 0.56);
+      --am-glass-border-inner: rgba(255, 255, 255, 0.72);
+      --am-glass-inner-glow: rgba(255, 255, 255, 0.35);
       --am-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.08);
 
       --am-glass-platter-bg: rgba(246, 246, 250, 0.66);
+      --am-sidebar-glass-top: rgba(255, 255, 255, 0.72);
+      --am-sidebar-glass-bg: rgba(246, 246, 250, 0.58);
+      --am-sidebar-glass-bottom: rgba(236, 236, 242, 0.66);
+      --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.4);
+      --am-sidebar-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
       --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
       --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
 
@@ -115,16 +138,21 @@
     --am-surface-selected: rgba(0, 0, 0, 0.08);
     --am-divider: rgba(0, 0, 0, 0.09);
 
-    --am-glass-bg: rgba(246, 246, 250, 0.62);
+    --am-glass-brightness: 1.04;
+    --am-glass-bg: rgba(246, 246, 250, 0.52);
     --am-glass-bg-top: rgba(255, 255, 255, 0.72);
-    --am-glass-bg-mid: rgba(244, 244, 248, 0.56);
-    --am-glass-bg-bottom: rgba(232, 232, 238, 0.66);
-    --am-glass-border-inner: rgba(255, 255, 255, 0.78);
-    --am-glass-highlight-top: rgba(255, 255, 255, 0.92);
-    --am-glass-shade-bottom: rgba(0, 0, 0, 0.08);
+    --am-glass-bg-mid: rgba(244, 244, 248, 0.46);
+    --am-glass-bg-bottom: rgba(232, 232, 238, 0.56);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.72);
+    --am-glass-inner-glow: rgba(255, 255, 255, 0.35);
     --am-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.08);
 
     --am-glass-platter-bg: rgba(246, 246, 250, 0.66);
+    --am-sidebar-glass-top: rgba(255, 255, 255, 0.72);
+    --am-sidebar-glass-bg: rgba(246, 246, 250, 0.58);
+    --am-sidebar-glass-bottom: rgba(236, 236, 242, 0.66);
+    --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.4);
+    --am-sidebar-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
     --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
     --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
 
@@ -138,16 +166,22 @@
     --am-surface-selected: rgba(255, 255, 255, 0.12);
     --am-divider: rgba(255, 255, 255, 0.1);
 
-    --am-glass-bg: rgba(34, 34, 38, 0.56);
+    --am-glass-brightness: 1.15;
+    --am-glass-contrast: 1.05;
+    --am-glass-bg: rgba(255, 255, 255, 0.11);
     --am-glass-bg-top: rgba(255, 255, 255, 0.16);
-    --am-glass-bg-mid: rgba(34, 34, 38, 0.54);
-    --am-glass-bg-bottom: rgba(22, 22, 26, 0.64);
-    --am-glass-border-inner: rgba(255, 255, 255, 0.24);
-    --am-glass-highlight-top: rgba(255, 255, 255, 0.36);
-    --am-glass-shade-bottom: rgba(0, 0, 0, 0.26);
-    --am-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 2px 10px rgba(0, 0, 0, 0.22);
+    --am-glass-bg-mid: rgba(255, 255, 255, 0.09);
+    --am-glass-bg-bottom: rgba(255, 255, 255, 0.06);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.22);
+    --am-glass-inner-glow: rgba(255, 255, 255, 0.16);
+    --am-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.34), 0 2px 10px rgba(0, 0, 0, 0.2);
 
-    --am-glass-platter-bg: rgba(36, 36, 40, 0.58);
+    --am-glass-platter-bg: rgba(255, 255, 255, 0.12);
+    --am-sidebar-glass-top: rgba(255, 255, 255, 0.1);
+    --am-sidebar-glass-bg: rgba(34, 34, 40, 0.48);
+    --am-sidebar-glass-bottom: rgba(24, 24, 30, 0.56);
+    --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.09);
+    --am-sidebar-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), 0 2px 10px rgba(0, 0, 0, 0.22);
     --am-scrollbar-thumb: rgba(255, 255, 255, 0.22);
     --am-scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
 
@@ -191,10 +225,79 @@
 
 
   /* ==========================================================================
-     3. BARRA LATERAL Y NAVEGACIÓN
+     3. BARRA LATERAL FLOTANTE (LIQUID GLASS) Y NAVEGACIÓN
      ========================================================================== */
-  [data-testid="header"] nav[data-testid="navigation"] {
-    border-inline-end: 1px solid var(--am-divider);
+  [data-testid="header"] {
+    background: transparent !important;
+  }
+
+  @media (min-width: 484px) {
+    [data-testid="app-container"].app-container [data-testid="header"] nav[data-testid="navigation"] {
+      --global-sidebar-margin: var(--am-sidebar-margin);
+      margin-inline-start: var(--am-sidebar-margin) !important;
+      margin-block-start: var(--am-sidebar-margin) !important;
+      width: calc(100% - 2 * var(--am-sidebar-margin)) !important;
+      height: calc(100% - 2 * var(--am-sidebar-margin)) !important;
+      border-radius: var(--am-sidebar-radius) !important;
+      border: 1px solid var(--am-glass-border-inner) !important;
+      overflow: hidden;
+
+      background: linear-gradient(
+        180deg,
+        var(--am-sidebar-glass-top) 0%,
+        var(--am-sidebar-glass-bg) 42%,
+        var(--am-sidebar-glass-bottom) 100%
+      ) !important;
+
+      -webkit-backdrop-filter: blur(var(--am-sidebar-glass-blur)) saturate(var(--am-sidebar-glass-saturate)) brightness(var(--am-sidebar-glass-brightness)) !important;
+      backdrop-filter: blur(var(--am-sidebar-glass-blur)) saturate(var(--am-sidebar-glass-saturate)) brightness(var(--am-sidebar-glass-brightness)) !important;
+
+      box-shadow:
+        var(--am-sidebar-glass-shadow),
+        inset 0 0 12px var(--am-sidebar-glass-inner-glow) !important;
+    }
+  }
+
+  /* Oculta Inicio (el logo ya navega ahí), Novedades, Radio y "Abrir en Música" */
+  [data-testid="header"] nav[data-testid="navigation"] li.navigation-item__home,
+  [data-testid="header"] nav[data-testid="navigation"] li.navigation-item__new,
+  [data-testid="header"] nav[data-testid="navigation"] li.navigation-item__radio,
+  [data-testid="header"] nav[data-testid="navigation"] [data-testid="navigation-item"]:has(> [data-testid="home"]),
+  [data-testid="header"] nav[data-testid="navigation"] [data-testid="navigation-item"]:has(> [data-testid="new"]),
+  [data-testid="header"] nav[data-testid="navigation"] [data-testid="navigation-item"]:has(> [data-testid="radio"]),
+  [data-testid="header"] nav[data-testid="navigation"] [data-testid="native-cta"] {
+    display: none !important;
+  }
+
+  /* Mueve "Buscar" al lugar inferior donde estaba "Abrir en Música" (encima del perfil) */
+  @media (min-width: 484px) {
+    [data-testid="header"] nav[data-testid="navigation"] .navigation__header {
+      margin-top: var(--am-sidebar-logo-top);
+    }
+
+    [data-testid="header"] nav[data-testid="navigation"] [data-testid="logo"] {
+      height: var(--am-sidebar-logo-height);
+      min-height: 48px;
+    }
+
+    [data-testid="header"] nav[data-testid="navigation"] [data-testid="navigation-content"] {
+      position: relative;
+    }
+
+    [data-testid="header"] nav[data-testid="navigation"] .navigation__native-cta {
+      padding-top: var(--am-sidebar-search-band);
+      border-top: 1px solid var(--am-divider);
+    }
+
+    [data-testid="header"] nav[data-testid="navigation"] [data-testid="navigation-items-primary"] li.navigation-item__search {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: var(--am-sidebar-search-bottom);
+      z-index: 5;
+      margin: 0;
+      list-style: none;
+    }
   }
 
   [data-testid="navigation-item"] .navigation-item__link {
@@ -256,17 +359,17 @@
     background: linear-gradient(
       180deg,
       var(--am-glass-bg-top) 0%,
-      var(--am-glass-bg-mid) 36%,
+      var(--am-glass-bg-mid) 35%,
       var(--am-glass-bg-bottom) 100%
     ) !important;
 
-    -webkit-backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) !important;
-    backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) !important;
+    -webkit-backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) brightness(var(--am-glass-brightness)) contrast(var(--am-glass-contrast)) !important;
+    backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) brightness(var(--am-glass-brightness)) contrast(var(--am-glass-contrast)) !important;
 
     box-shadow: var(--am-glass-shadow) !important;
   }
 
-  /* Capa 2: Borde interior claro nítido + reflejo superior tipo vidrio */
+  /* Capa 2: Borde real de 1px (limpio en curvas 999px en Firefox) + brillo interior luminoso */
   [data-testid="app-container"] [data-testid="player-bar"].player-bar [data-testid="chrome-player"].chrome-player::after {
     content: "";
     position: absolute;
@@ -275,16 +378,14 @@
     height: auto;
     min-width: 0;
     min-height: 0;
-    border: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid var(--am-glass-border-inner) !important;
     border-radius: inherit;
     opacity: 1 !important;
     pointer-events: none;
     z-index: 2;
 
-    box-shadow:
-      inset 0 1px 0 var(--am-glass-highlight-top),
-      inset 0 -1px 0 var(--am-glass-shade-bottom),
-      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+    box-shadow: inset 0 0 12px var(--am-glass-inner-glow) !important;
   }
 
   /* Garantiza que controles, LCD y acciones queden sobre las capas de vidrio */
@@ -309,7 +410,23 @@
     transform: scale(1.06);
   }
 
-  /* Botones flotantes (platter superior derecho) con el mismo vidrio compatible con Firefox */
+  /* Botones flotantes (platter superior derecho en álbumes y playlists) */
+  [data-testid="container-detail-header"] .secondary-actions {
+    margin-inline-end: 0 !important;
+    margin-top: var(--am-platter-top-offset) !important;
+  }
+
+  [data-testid="app-container"].app-container [data-testid="cloud-buttons"].cloud-buttons--with-platter {
+    min-width: 36px;
+    padding-inline: 3px;
+    justify-content: center;
+  }
+
+  /* Elimina el hueco fantasma de 4px que descentraba el botón "..." cuando .share-button está vacío */
+  [data-testid="app-container"].app-container [data-testid="cloud-buttons"].cloud-buttons--with-platter .share-button:empty {
+    display: none !important;
+  }
+
   [data-testid="app-container"].app-container [data-testid="cloud-buttons"].cloud-buttons--with-platter::before {
     background: linear-gradient(
       180deg,
@@ -328,11 +445,10 @@
     height: auto;
     min-width: 0;
     min-height: 0;
-    border: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid var(--am-glass-border-inner) !important;
     opacity: 1 !important;
-    box-shadow:
-      inset 0 1px 0 var(--am-glass-highlight-top),
-      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+    box-shadow: inset 0 0 8px var(--am-glass-inner-glow) !important;
   }
 
   /* Popover de volumen y menús flotantes del reproductor */
@@ -341,10 +457,10 @@
     background-color: var(--am-glass-platter-bg) !important;
     -webkit-backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
     backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
+    border: 1px solid var(--am-glass-border-inner) !important;
     box-shadow:
       var(--am-glass-shadow),
-      inset 0 1px 0 var(--am-glass-highlight-top),
-      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+      inset 0 0 8px var(--am-glass-inner-glow) !important;
   }
 
 
@@ -371,5 +487,63 @@
 
   [data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row:hover {
     background-color: var(--am-surface-hover);
+  }
+
+
+  /* ==========================================================================
+     7. VISTA DE CANCIÓN / LETRAS EN PANTALLA COMPLETA (FIX FIREFOX)
+     ========================================================================== */
+  /* Centra el thumb en Firefox (en Gecko ::-moz-range-thumb ya viene centrado y -4px lo subía) */
+  [data-testid="lyrics-fullscreen-modal"],
+  [data-testid="lyrics-controls"],
+  amp-playback-controls-progress,
+  amp-chrome-volume,
+  amp-volume-control,
+  .playback-controls,
+  .volume-control__range {
+    --progress-thumb-offset: 0px !important;
+    --progress-thumb-offset-hover: 0px !important;
+    --progress-thumb-offset-hover-override: 0px !important;
+  }
+
+  /* Limita la altura de la portada al viewport para que nunca se corte la barra de volumen abajo */
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] {
+    margin-top: 0 !important;
+    max-height: calc(100dvh - 32px);
+  }
+
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] .lyrics__artwork-container {
+    max-width: min(100%, calc(100dvh - 260px)) !important;
+    max-height: calc(100dvh - 260px) !important;
+    aspect-ratio: 1 / 1;
+  }
+
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] .lyrics__artwork-container .artwork-container,
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] .lyrics__artwork-container [data-testid="artwork-component"] {
+    max-width: 100% !important;
+    max-height: calc(100dvh - 260px) !important;
+  }
+
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] amp-lcd-metadata,
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] .accessory-buttons {
+    padding-top: 14px !important;
+  }
+
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] .lyrics__playback-controls {
+    padding-top: 12px !important;
+  }
+
+  [data-testid="lyrics-fullscreen-modal"] [data-testid="lyrics-controls"] apple-music-playback-controls {
+    padding-bottom: 12px !important;
+  }
+
+
+  /* ==========================================================================
+     8. BANNERS Y ELEMENTOS OCULTOS
+     ========================================================================== */
+  /* Oculta el banner inferior persistente para elegir país/región (structure-locale-switcher) */
+  [data-testid="app-container"] [data-testid="banner-container"].banner-container,
+  [data-testid="banner-container"] {
+    display: none !important;
   }
 }
