@@ -1,0 +1,375 @@
+/* ==UserStyle==
+@name           Apple Music Web - Liquid Glass
+@namespace      github.com/clayfxce/apple-music-style
+@version        0.1.0
+@description    Personalización de Apple Music Web con efecto Liquid Glass compatible con Firefox
+@author         clayfxce
+@homepageURL    https://github.com/clayfxce/apple-music-style
+@supportURL     https://github.com/clayfxce/apple-music-style/issues
+@updateURL      https://raw.githubusercontent.com/clayfxce/apple-music-style/main/apple-music.user.css
+@license        MIT
+==/UserStyle== */
+
+@-moz-document domain("music.apple.com") {
+  /* ==========================================================================
+     Apple Music Web — Estilo personalizado (Stylus / Firefox en Windows)
+     ==========================================================================
+     Reglas clave:
+     - Solo selectores estables (data-testid, IDs, roles ARIA, clases semánticas).
+     - Sin clases con hash (tipo .svelte-xxxx).
+     - Efecto Liquid Glass 100% compatible con Firefox:
+       backdrop-filter solo con blur() y saturate() (SIN filtros SVG url()).
+     ========================================================================== */
+
+  /* ==========================================================================
+     1. VARIABLES DE CONFIGURACIÓN (Colores, vidrio, tipografía y medidas)
+     ========================================================================== */
+  :root {
+    /* --- Tipografía --- */
+    --am-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* --- Colores base (Modo oscuro por defecto) --- */
+    --am-accent: #ff375f;
+    --am-accent-hover: #ff5173;
+    --am-surface-hover: rgba(255, 255, 255, 0.08);
+    --am-surface-selected: rgba(255, 255, 255, 0.12);
+    --am-divider: rgba(255, 255, 255, 0.1);
+
+    /* --- Liquid Glass compatible con Firefox (Modo oscuro) --- */
+    --am-glass-blur: 20px;
+    --am-glass-saturate: 210%;
+    --am-glass-bg: rgba(34, 34, 38, 0.56);
+    --am-glass-bg-top: rgba(255, 255, 255, 0.16);
+    --am-glass-bg-mid: rgba(34, 34, 38, 0.54);
+    --am-glass-bg-bottom: rgba(22, 22, 26, 0.64);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.24);
+    --am-glass-highlight-top: rgba(255, 255, 255, 0.36);
+    --am-glass-shade-bottom: rgba(0, 0, 0, 0.26);
+    --am-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 2px 10px rgba(0, 0, 0, 0.22);
+
+    /* --- Liquid Glass secundario (botones flotantes, popovers, volumen) --- */
+    --am-glass-platter-blur: 18px;
+    --am-glass-platter-saturate: 190%;
+    --am-glass-platter-bg: rgba(36, 36, 40, 0.58);
+
+    /* --- Medidas y radios --- */
+    --am-player-height: 56px;
+    --am-player-max-width: 680px;
+    --am-player-radius: 999px;
+    --am-player-padding-x: 18px;
+    --am-sidebar-item-radius: 10px;
+    --am-card-radius: 10px;
+    --am-row-radius: 8px;
+
+    /* --- Scrollbar --- */
+    --am-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    --am-scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
+    --am-scrollbar-track: transparent;
+
+    /* --- Transiciones --- */
+    --am-transition-fast: 150ms ease;
+
+    /* --- Sincronización con tokens nativos de Apple Music --- */
+    --glassMaterialBackdropFilter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate));
+    --glassMaterialBackground: var(--am-glass-bg);
+    --glassMaterialBackground-onDark: var(--am-glass-bg);
+    --glassMaterialShadowColor: rgba(0, 0, 0, 0.36);
+    --glassMaterialShadowColor-onDark: rgba(0, 0, 0, 0.36);
+    --glassMaterialInnerStroke-onDark: #ffffff;
+    --glassMaterialInnerStrokeAlpha: 0.24;
+    --tracklistHoverColor: var(--am-surface-hover);
+    --navSidebarSelectedState: var(--am-surface-selected);
+  }
+
+  /* Modo claro del sistema (en vistas sin .is-dark-theme, como /us/new) */
+  @media (prefers-color-scheme: light) {
+    :root,
+    [data-testid="app-container"]:not(.is-dark-theme) {
+      --am-surface-hover: rgba(0, 0, 0, 0.05);
+      --am-surface-selected: rgba(0, 0, 0, 0.08);
+      --am-divider: rgba(0, 0, 0, 0.09);
+
+      --am-glass-bg: rgba(246, 246, 250, 0.62);
+      --am-glass-bg-top: rgba(255, 255, 255, 0.72);
+      --am-glass-bg-mid: rgba(244, 244, 248, 0.56);
+      --am-glass-bg-bottom: rgba(232, 232, 238, 0.66);
+      --am-glass-border-inner: rgba(255, 255, 255, 0.78);
+      --am-glass-highlight-top: rgba(255, 255, 255, 0.92);
+      --am-glass-shade-bottom: rgba(0, 0, 0, 0.08);
+      --am-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.08);
+
+      --am-glass-platter-bg: rgba(246, 246, 250, 0.66);
+      --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+      --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
+
+      --glassMaterialBackground: var(--am-glass-bg);
+      --glassMaterialBackground-onLight: var(--am-glass-bg);
+      --glassMaterialShadowColor-onLight: rgba(0, 0, 0, 0.14);
+    }
+  }
+
+  /* Override explícito en páginas de detalle con tema claro o tema oscuro por portada */
+  [data-testid="app-container"].is-light-theme {
+    --am-surface-hover: rgba(0, 0, 0, 0.05);
+    --am-surface-selected: rgba(0, 0, 0, 0.08);
+    --am-divider: rgba(0, 0, 0, 0.09);
+
+    --am-glass-bg: rgba(246, 246, 250, 0.62);
+    --am-glass-bg-top: rgba(255, 255, 255, 0.72);
+    --am-glass-bg-mid: rgba(244, 244, 248, 0.56);
+    --am-glass-bg-bottom: rgba(232, 232, 238, 0.66);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.78);
+    --am-glass-highlight-top: rgba(255, 255, 255, 0.92);
+    --am-glass-shade-bottom: rgba(0, 0, 0, 0.08);
+    --am-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.08);
+
+    --am-glass-platter-bg: rgba(246, 246, 250, 0.66);
+    --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+    --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
+
+    --glassMaterialBackground: var(--am-glass-bg);
+    --glassMaterialBackground-onLight: var(--am-glass-bg);
+    --glassMaterialShadowColor-onLight: rgba(0, 0, 0, 0.14);
+  }
+
+  [data-testid="app-container"].is-dark-theme {
+    --am-surface-hover: rgba(255, 255, 255, 0.08);
+    --am-surface-selected: rgba(255, 255, 255, 0.12);
+    --am-divider: rgba(255, 255, 255, 0.1);
+
+    --am-glass-bg: rgba(34, 34, 38, 0.56);
+    --am-glass-bg-top: rgba(255, 255, 255, 0.16);
+    --am-glass-bg-mid: rgba(34, 34, 38, 0.54);
+    --am-glass-bg-bottom: rgba(22, 22, 26, 0.64);
+    --am-glass-border-inner: rgba(255, 255, 255, 0.24);
+    --am-glass-highlight-top: rgba(255, 255, 255, 0.36);
+    --am-glass-shade-bottom: rgba(0, 0, 0, 0.26);
+    --am-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 2px 10px rgba(0, 0, 0, 0.22);
+
+    --am-glass-platter-bg: rgba(36, 36, 40, 0.58);
+    --am-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    --am-scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
+
+    --glassMaterialBackground: var(--am-glass-bg);
+    --glassMaterialBackground-onDark: var(--am-glass-bg);
+    --glassMaterialShadowColor-onDark: rgba(0, 0, 0, 0.36);
+  }
+
+
+  /* ==========================================================================
+     2. TIPOGRAFÍA Y BASE GLOBAL
+     ========================================================================== */
+  body {
+    font-family: var(--am-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Barra de desplazamiento discreta en el contenedor principal (Firefox + Chromium) */
+  #scrollable-page {
+    scrollbar-width: thin;
+    scrollbar-color: var(--am-scrollbar-thumb) var(--am-scrollbar-track);
+  }
+
+  #scrollable-page::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #scrollable-page::-webkit-scrollbar-track {
+    background: var(--am-scrollbar-track);
+  }
+
+  #scrollable-page::-webkit-scrollbar-thumb {
+    background-color: var(--am-scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  #scrollable-page::-webkit-scrollbar-thumb:hover {
+    background-color: var(--am-scrollbar-thumb-hover);
+  }
+
+
+  /* ==========================================================================
+     3. BARRA LATERAL Y NAVEGACIÓN
+     ========================================================================== */
+  [data-testid="header"] nav[data-testid="navigation"] {
+    border-inline-end: 1px solid var(--am-divider);
+  }
+
+  [data-testid="navigation-item"] .navigation-item__link {
+    border-radius: var(--am-sidebar-item-radius);
+    transition: background-color var(--am-transition-fast);
+  }
+
+  [data-testid="navigation-item"] .navigation-item__link:hover {
+    background-color: var(--am-surface-hover);
+  }
+
+  [data-testid="navigation-item"].navigation-item--selected .navigation-item__link {
+    background-color: var(--am-surface-selected);
+  }
+
+  /* Campo de búsqueda con acabado sutil coherente con el vidrio */
+  [data-testid="search-input"] #search-input__text-field {
+    border-radius: var(--am-sidebar-item-radius);
+    box-shadow: inset 0 0 0 1px var(--am-divider);
+    transition: box-shadow var(--am-transition-fast), background-color var(--am-transition-fast);
+  }
+
+  [data-testid="search-input"] #search-input__text-field:focus {
+    box-shadow: inset 0 0 0 1px var(--am-accent);
+  }
+
+
+  /* ==========================================================================
+     4. REPRODUCTOR FLOTANTE — EFECTO LIQUID GLASS COMPATIBLE CON FIREFOX
+     ==========================================================================
+     Notas técnicas:
+     - Mantenemos backdrop-filter en ::before (no en el contenedor padre) para
+       evitar crear un containing block que atrape popovers/menús con position:fixed.
+     - Usamos únicamente blur() + saturate() en backdrop-filter (cero filtros SVG).
+     - Sustituimos las sombras subpíxel de 0.5px y height:0/min-height:100% en
+       ::after por un borde interior nítido de 1px + brillo especular superior,
+       evitando artefactos de redondeo en Firefox en Windows.
+     ========================================================================== */
+  [data-testid="app-container"] [data-testid="player-bar"].player-bar [data-testid="chrome-player"].chrome-player {
+    height: var(--am-player-height);
+    max-width: var(--am-player-max-width);
+    padding-inline: var(--am-player-padding-x);
+    border-radius: var(--am-player-radius);
+    background: transparent;
+    overflow: visible;
+  }
+
+  /* Capa 1: Fondo semitransparente con degradado especular + blur/saturate + sombra suave */
+  [data-testid="app-container"] [data-testid="player-bar"].player-bar [data-testid="chrome-player"].chrome-player::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+
+    background: linear-gradient(
+      180deg,
+      var(--am-glass-bg-top) 0%,
+      var(--am-glass-bg-mid) 36%,
+      var(--am-glass-bg-bottom) 100%
+    ) !important;
+
+    -webkit-backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) !important;
+    backdrop-filter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) !important;
+
+    box-shadow: var(--am-glass-shadow) !important;
+  }
+
+  /* Capa 2: Borde interior claro nítido + reflejo superior tipo vidrio */
+  [data-testid="app-container"] [data-testid="player-bar"].player-bar [data-testid="chrome-player"].chrome-player::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    border: 0 !important;
+    border-radius: inherit;
+    opacity: 1 !important;
+    pointer-events: none;
+    z-index: 2;
+
+    box-shadow:
+      inset 0 1px 0 var(--am-glass-highlight-top),
+      inset 0 -1px 0 var(--am-glass-shade-bottom),
+      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+  }
+
+  /* Garantiza que controles, LCD y acciones queden sobre las capas de vidrio */
+  [data-testid="chrome-player"] [data-testid="playback-controls"],
+  [data-testid="chrome-player"] [data-testid="player-lcd"],
+  [data-testid="chrome-player"] [data-testid="chrome-volume"] {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Transición suave en botones del reproductor (Light DOM y Shadow DOM vía herencia) */
+  [data-testid="chrome-player"] amp-playback-controls-shuffle,
+  [data-testid="chrome-player"] amp-playback-controls-play,
+  [data-testid="chrome-player"] amp-playback-controls-repeat,
+  [data-testid="chrome-player"] [data-testid="playback-control-item-skip"] .skip__button,
+  [data-testid="chrome-player"] [data-testid="volume-button"] {
+    transition: opacity var(--am-transition-fast), transform var(--am-transition-fast);
+  }
+
+  [data-testid="chrome-player"] [data-testid="playback-control-item-skip"] .skip__button:hover:not(:disabled),
+  [data-testid="chrome-player"] [data-testid="volume-button"]:hover {
+    transform: scale(1.06);
+  }
+
+  /* Botones flotantes (platter superior derecho) con el mismo vidrio compatible con Firefox */
+  [data-testid="app-container"].app-container [data-testid="cloud-buttons"].cloud-buttons--with-platter::before {
+    background: linear-gradient(
+      180deg,
+      var(--am-glass-bg-top) 0%,
+      var(--am-glass-platter-bg) 42%,
+      var(--am-glass-bg-bottom) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
+    backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
+    box-shadow: var(--am-glass-shadow) !important;
+  }
+
+  [data-testid="app-container"].app-container [data-testid="cloud-buttons"].cloud-buttons--with-platter::after {
+    inset: 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    border: 0 !important;
+    opacity: 1 !important;
+    box-shadow:
+      inset 0 1px 0 var(--am-glass-highlight-top),
+      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+  }
+
+  /* Popover de volumen y menús flotantes del reproductor */
+  [data-testid="app-container"].app-container [data-testid="chrome-volume"] .chrome-volume__slider,
+  [data-testid="app-container"].app-container .popover-toggle__popover {
+    background-color: var(--am-glass-platter-bg) !important;
+    -webkit-backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
+    backdrop-filter: blur(var(--am-glass-platter-blur)) saturate(var(--am-glass-platter-saturate)) !important;
+    box-shadow:
+      var(--am-glass-shadow),
+      inset 0 1px 0 var(--am-glass-highlight-top),
+      inset 0 0 0 1px var(--am-glass-border-inner) !important;
+  }
+
+
+  /* ==========================================================================
+     5. TARJETAS, PORTADAS Y SECCIONES
+     ========================================================================== */
+  [data-testid="product-lockup"] [data-testid="artwork-component"],
+  [data-testid="editorial-card-wrapper"] [data-testid="artwork-component"] {
+    border-radius: var(--am-card-radius);
+  }
+
+  [data-testid="product-lockup"] {
+    transition: transform var(--am-transition-fast);
+  }
+
+
+  /* ==========================================================================
+     6. LISTAS DE CANCIONES (ÁLBUMES Y PLAYLISTS)
+     ========================================================================== */
+  [data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row {
+    border-radius: var(--am-row-radius);
+    transition: background-color var(--am-transition-fast);
+  }
+
+  [data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row:hover {
+    background-color: var(--am-surface-hover);
+  }
+}

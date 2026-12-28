@@ -1,0 +1,13 @@
+{
+  "name": "apple-music-style",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom Stylus CSS theme for Apple Music Web with Firefox-compatible Liquid Glass",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "build": "node scripts/build-usercss.mjs",
+    "release:patch": "node scripts/build-usercss.mjs --bump patch",
+    "release:minor": "node scripts/build-usercss.mjs --bump minor"
+  }
+}
