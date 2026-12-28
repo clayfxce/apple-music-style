@@ -56,10 +56,10 @@
   --am-sidebar-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), 0 2px 10px rgba(0, 0, 0, 0.22);
 
   /* --- Medidas y radios --- */
-  --am-player-height: 56px;
-  --am-player-max-width: 680px;
+  --am-player-height: 66px;
+  --am-player-max-width: 780px;
   --am-player-radius: 999px;
-  --am-player-padding-x: 18px;
+  --am-player-padding-x: 24px;
   --am-sidebar-logo-height: 56px;
   --am-sidebar-logo-top: 10px;
   --am-sidebar-item-radius: 10px;
@@ -79,6 +79,12 @@
 
   /* --- Transiciones --- */
   --am-transition-fast: 150ms ease;
+
+  /* --- Pulido: foco, selección y desvanecidos --- */
+  --am-focus-ring: #0a84ff;
+  --am-selection-bg: rgba(10, 132, 255, 0.35);
+  --am-sidebar-fade: 34px;
+  --am-sidebar-fade-color: rgba(24, 24, 30, 0.9);
 
   /* --- Sincronización con tokens nativos de Apple Music --- */
   --glassMaterialBackdropFilter: blur(var(--am-glass-blur)) saturate(var(--am-glass-saturate)) brightness(var(--am-glass-brightness)) contrast(var(--am-glass-contrast));
@@ -117,6 +123,7 @@
     --am-sidebar-glass-bottom: rgba(236, 236, 242, 0.66);
     --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.4);
     --am-sidebar-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
+    --am-sidebar-fade-color: rgba(238, 238, 244, 0.92);
     --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
     --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
 
@@ -149,6 +156,7 @@
   --am-sidebar-glass-bottom: rgba(236, 236, 242, 0.66);
   --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.4);
   --am-sidebar-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
+  --am-sidebar-fade-color: rgba(238, 238, 244, 0.92);
   --am-scrollbar-thumb: rgba(0, 0, 0, 0.22);
   --am-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
 
@@ -180,6 +188,7 @@
   --am-sidebar-glass-bottom: rgba(24, 24, 30, 0.56);
   --am-sidebar-glass-inner-glow: rgba(255, 255, 255, 0.09);
   --am-sidebar-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), 0 2px 10px rgba(0, 0, 0, 0.22);
+  --am-sidebar-fade-color: rgba(24, 24, 30, 0.9);
   --am-scrollbar-thumb: rgba(255, 255, 255, 0.22);
   --am-scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
 
@@ -379,6 +388,10 @@ body {
      ::after por un borde interior nítido de 1px + brillo especular superior,
      evitando artefactos de redondeo en Firefox en Windows.
    ========================================================================== */
+[data-testid="app-container"] [data-testid="player-bar"].player-bar {
+  height: var(--am-player-height);
+}
+
 [data-testid="app-container"] [data-testid="player-bar"].player-bar [data-testid="chrome-player"].chrome-player {
   height: var(--am-player-height);
   max-width: var(--am-player-max-width);
@@ -624,4 +637,75 @@ amp-volume-control,
 [data-testid="app-container"] [data-testid="banner-container"].banner-container,
 [data-testid="banner-container"] {
   display: none !important;
+}
+
+
+/* ==========================================================================
+   9. PULIDO DE DISEÑO (bloque independiente: bórralo completo para revertir)
+   ========================================================================== */
+
+/* Sidebar: desvanecido suave sobre el borde inferior de las playlists sin tocar a "Buscar" */
+@media (min-width: 484px) {
+  [data-testid="header"] nav[data-testid="navigation"] .navigation__scrollable-container {
+    padding-bottom: 28px;
+  }
+
+  [data-testid="header"] nav[data-testid="navigation"] .navigation__native-cta {
+    position: relative;
+  }
+
+  [data-testid="header"] nav[data-testid="navigation"] .navigation__native-cta::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--am-sidebar-fade);
+    background: linear-gradient(to bottom, transparent 0%, var(--am-sidebar-fade-color) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+/* Encabezado de playlist/álbum: el bloque de texto se ancla abajo junto a los botones
+   (como Spotify), en lugar de flotar con un hueco grande arriba */
+@media (min-width: 1000px) {
+  [data-testid="container-detail-header"] .headings {
+    align-self: end;
+  }
+
+  [data-testid="container-detail-header"] .headings__title {
+    text-wrap: balance;
+  }
+}
+
+/* Números de ancho fijo: duraciones y tiempos no "bailan" al cambiar de valor */
+[data-testid="track-duration"],
+[data-testid="track-number"],
+[data-testid="player-lcd"],
+amp-playback-controls-progress {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Anillo de foco visible solo al navegar con teclado (accesibilidad) */
+[data-testid="app-container"] a:focus-visible,
+[data-testid="app-container"] button:focus-visible,
+[data-testid="app-container"] input:focus-visible {
+  outline: 2px solid var(--am-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Color de selección de texto acorde al acento */
+::selection {
+  background-color: var(--am-selection-bg);
+}
+
+/* Respeta "reducir movimiento" de Windows */
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="app-container"] *,
+  [data-testid="app-container"] *::before,
+  [data-testid="app-container"] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

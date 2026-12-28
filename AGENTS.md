@@ -19,11 +19,8 @@ Este repositorio contiene el estilo personalizado para Apple Music Web (`https:/
    - **Prohibido usar filtros SVG (`url(#...)`) dentro de `backdrop-filter`**.
    - Mantén `backdrop-filter` en `[data-testid="chrome-player"]::before` (no en el contenedor padre) para no romper popovers ni menús con `position: fixed`.
 5. **Servidor local en puerto 5500 sin caché**:
-   - El usuario carga el estilo en desarrollo en Stylus mediante:
-     ```css
-     @import url("http://127.0.0.1:5500/apple-music.css");
-     ```
    - El servidor (`scripts/serve.mjs`, arrancable con doble clic desde `iniciar-servidor.bat`) escucha en `http://127.0.0.1:5500` y envía cabeceras estrictas sin caché (`Cache-Control: no-store, no-cache, must-revalidate`).
+   - **Nota importante de CSP en Firefox**: `https://music.apple.com` envía `style-src 'self' https://*.apple.com ... 'unsafe-inline'` y `block-all-mixed-content`, por lo que Firefox bloquea `@import url("http://127.0.0.1:5500/apple-music.css")`. Para probar cambios en vivo en Firefox, instala `http://127.0.0.1:5500/apple-music.user.css` en Stylus con **Recarga automática tras la instalación** activa.
 6. **Generación de `apple-music.user.css`**:
    - Usa `npm run build` (o `npm run release:patch` / `npm run release:minor`) para generar `apple-music.user.css` desde `apple-music.css` con la cabecera `==UserStyle==`, `@-moz-document domain("music.apple.com")` y `@version`.
    - No edites `apple-music.user.css` a mano; edita siempre `apple-music.css` y regenera.

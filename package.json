@@ -1,6 +1,6 @@
 {
   "name": "apple-music-style",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Custom Stylus CSS theme for Apple Music Web with Firefox-compatible Liquid Glass",
   "type": "module",
