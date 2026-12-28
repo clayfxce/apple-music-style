@@ -19,9 +19,11 @@
   /* --- Colores base (Modo oscuro por defecto) --- */
   --am-accent: #ff375f;
   --am-accent-hover: #ff5173;
+  --am-canvas-bg: #000000;
+  --am-main-panel-bg: #121212;
   --am-surface-hover: rgba(255, 255, 255, 0.08);
   --am-surface-selected: rgba(255, 255, 255, 0.12);
-  --am-divider: rgba(255, 255, 255, 0.1);
+  --am-divider: rgba(255, 255, 255, 0.09);
 
   /* --- Liquid Glass compatible con Firefox (Modo oscuro, sin filtros SVG) --- */
   --am-glass-blur: 32px;
@@ -61,9 +63,12 @@
   --am-sidebar-logo-height: 56px;
   --am-sidebar-logo-top: 10px;
   --am-sidebar-item-radius: 10px;
+  --am-sidebar-playlist-row-height: 44px;
   --am-sidebar-search-band: 56px;
   --am-sidebar-search-bottom: 50px;
   --am-platter-top-offset: 14px;
+  --am-main-panel-margin: 12px;
+  --am-main-panel-radius: 20px;
   --am-card-radius: 10px;
   --am-row-radius: 8px;
 
@@ -91,6 +96,8 @@
 @media (prefers-color-scheme: light) {
   :root,
   [data-testid="app-container"]:not(.is-dark-theme) {
+    --am-canvas-bg: #ececf1;
+    --am-main-panel-bg: #ffffff;
     --am-surface-hover: rgba(0, 0, 0, 0.05);
     --am-surface-selected: rgba(0, 0, 0, 0.08);
     --am-divider: rgba(0, 0, 0, 0.09);
@@ -121,6 +128,8 @@
 
 /* Override explícito en páginas de detalle con tema claro o tema oscuro por portada */
 [data-testid="app-container"].is-light-theme {
+  --am-canvas-bg: #ececf1;
+  --am-main-panel-bg: #ffffff;
   --am-surface-hover: rgba(0, 0, 0, 0.05);
   --am-surface-selected: rgba(0, 0, 0, 0.08);
   --am-divider: rgba(0, 0, 0, 0.09);
@@ -149,6 +158,8 @@
 }
 
 [data-testid="app-container"].is-dark-theme {
+  --am-canvas-bg: #000000;
+  --am-main-panel-bg: #121212;
   --am-surface-hover: rgba(255, 255, 255, 0.08);
   --am-surface-selected: rgba(255, 255, 255, 0.12);
   --am-divider: rgba(255, 255, 255, 0.1);
@@ -188,6 +199,33 @@ body {
 }
 
 /* Barra de desplazamiento discreta en el contenedor principal (Firefox + Chromium) */
+/* Lienzo oscuro limpio estilo Spotify (sin recuadro que se meta debajo de la sidebar flotante) */
+@media (min-width: 484px) {
+  body,
+  [data-testid="app-container"].app-container {
+    background-color: var(--am-main-panel-bg) !important;
+  }
+
+  /* Degradado desde el color de portada (--joe-color) hacia #121212 estilo Spotify */
+  [data-testid="app-container"].has-theme-override #scrollable-page[data-testid="main-section"] {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--joe-color, #1e1e24) 62%, var(--am-main-panel-bg)) 0%,
+      color-mix(in srgb, var(--joe-color, #1e1e24) 24%, var(--am-main-panel-bg)) 260px,
+      var(--am-main-panel-bg) 460px
+    ) !important;
+  }
+
+  /* Panel derecho (Cola / Letras) como tarjeta flotante */
+  [data-testid="app-container"].app-container .side-panel {
+    margin: var(--am-main-panel-margin) var(--am-main-panel-margin) var(--am-main-panel-margin) 0;
+    height: calc(100% - 2 * var(--am-main-panel-margin));
+    border-radius: var(--am-main-panel-radius);
+    border: 1px solid var(--am-glass-border-inner);
+    overflow: hidden;
+  }
+}
+
 #scrollable-page {
   scrollbar-width: thin;
   scrollbar-color: var(--am-scrollbar-thumb) var(--am-scrollbar-track);
@@ -298,6 +336,24 @@ body {
 
 [data-testid="navigation-item"].navigation-item--selected .navigation-item__link {
   background-color: var(--am-surface-selected);
+}
+
+/* [Experimento Spotify 4] Playlists y elementos de Biblioteca más amplios y reconocibles */
+[data-testid="header"] nav[data-testid="navigation"] .navigation__scrollable-container [data-testid="navigation-item"] {
+  min-height: var(--am-sidebar-playlist-row-height);
+  height: auto;
+  margin-bottom: 4px;
+}
+
+[data-testid="header"] nav[data-testid="navigation"] .navigation__scrollable-container [data-testid="navigation-item"] [data-testid="artwork-component"] {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0;
+}
+
+[data-testid="header"] nav[data-testid="navigation"] .navigation__scrollable-container .navigation-item__content {
+  gap: 10px;
 }
 
 /* Campo de búsqueda con acabado sutil coherente con el vidrio */
@@ -452,28 +508,64 @@ body {
 
 
 /* ==========================================================================
-   5. TARJETAS, PORTADAS Y SECCIONES
+   5. TARJETAS, PORTADAS, ENCABEZADOS DE PLAYLIST Y SECCIONES
    ========================================================================== */
 [data-testid="product-lockup"] [data-testid="artwork-component"],
 [data-testid="editorial-card-wrapper"] [data-testid="artwork-component"] {
   border-radius: var(--am-card-radius);
 }
 
+/* [Experimento Spotify 5] Tarjetas en Inicio/Novedades con hover envolvente suave */
 [data-testid="product-lockup"] {
-  transition: transform var(--am-transition-fast);
+  padding: 8px;
+  margin: -8px;
+  border-radius: 14px;
+  transition: background-color var(--am-transition-fast), transform var(--am-transition-fast);
+}
+
+[data-testid="product-lockup"]:hover {
+  background-color: var(--am-surface-hover);
+}
+
+/* [Experimento Spotify 2] Encabezado de playlist/álbum con título más grande y sombra en portada */
+[data-testid="container-detail-header"] [data-testid="artwork-component"] {
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+}
+
+@media (min-width: 1000px) {
+  [data-testid="container-detail-header"] .headings__title {
+    font-size: clamp(2.2rem, 3.6vw, 3.5rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+    line-height: 1.08 !important;
+  }
 }
 
 
 /* ==========================================================================
    6. LISTAS DE CANCIONES (ÁLBUMES Y PLAYLISTS)
    ========================================================================== */
+/* [Experimento Spotify 3] Filas más limpias sin líneas divisoras y hover en cápsula */
 [data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row {
   border-radius: var(--am-row-radius);
+  box-shadow: none !important;
+  border-color: transparent !important;
   transition: background-color var(--am-transition-fast);
 }
 
+[data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row::before,
+[data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row::after {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row [data-testid="artwork-component"] {
+  border-radius: 6px;
+}
+
 [data-testid="tracklist"] [data-testid="track-list-item"].songs-list-row:hover {
-  background-color: var(--am-surface-hover);
+  background-color: var(--am-surface-hover) !important;
 }
 
 
